@@ -479,7 +479,7 @@ document.addEventListener('keydown', ev => {
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => render(), 120); });
 
 // ---------------- GitHub 동기화 ----------------
-const tok = () => store.get('ghToken', '').trim();
+const tok = () => store.get('ghToken', '').replace(/\s+/g, '');
 const repo = () => store.get('ghRepo', 'Viyotte/calendar').trim();
 const api = () => `https://api.github.com/repos/${repo()}/contents/${PATH}`;
 const hdr = () => ({ Authorization: 'Bearer ' + tok(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
@@ -545,7 +545,7 @@ $('syncBtn').onclick = sync;
 $('setBtn').onclick = () => { $('sTok').value = ''; $('sTok').placeholder = tok() ? '저장됨 (바꾸려면 새로 입력)' : 'github_pat_…'; $('sRepo').value = repo(); $('set').showModal(); };
 $('sCancel').onclick = () => $('set').close();
 $('sSave').onclick = () => {
-  const t = $('sTok').value.trim(); if (t) store.set('ghToken', t);
+  const t = $('sTok').value.replace(/\s+/g, ''); if (t) store.set('ghToken', t);
   const r = $('sRepo').value.trim(); if (r) store.set('ghRepo', r);
   $('set').close(); sync();
 };
