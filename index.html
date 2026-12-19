@@ -36,7 +36,7 @@ main{flex:1;display:flex;min-height:0}
 .sun .dn,.holi .dn{color:var(--red)}.sat .dn{color:var(--blue)}
 .bar{font-size:12px;font-weight:700;color:#111;padding:1px 3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:2px}
 .bar small{font-weight:400;font-size:11px;margin-right:3px}
-.more{font-size:11px;font-weight:700;color:var(--sub);padding-left:3px}
+.more{float:right;font-size:12px;font-weight:700;color:var(--sub);padding-right:2px}
 aside{width:360px;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #pHead{background:var(--bg2);padding:12px 16px;font-size:16px;display:flex;align-items:center;gap:8px}
 #pHead b{flex:1}
@@ -280,12 +280,12 @@ function fitBars(g) {
     const bh = bars[0].offsetHeight + 2;
     const max = Math.floor(room / bh);
     if (bars.length > max) {
-      const keep = Math.max(0, max - 1);
+      const keep = Math.max(0, max);
       bars.slice(keep).forEach(b => b.remove());
-      const more = document.createElement('div');
+      const more = document.createElement('span');
       more.className = 'more';
       more.textContent = '+' + (bars.length - keep);
-      c.appendChild(more);
+      c.querySelector('.dn').appendChild(more);
     }
   }
 }
